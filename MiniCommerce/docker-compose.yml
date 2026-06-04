@@ -1,0 +1,104 @@
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=AuthDb;Username=admin;Password=password
+      - Jwt__Key=ThisIsAVerySecretKeyForJWTSigning1234567890
+      - Jwt__Issuer=MiniCommerce
+      - Jwt__Audience=MiniCommerce
+    depends_on:
+      - postgres
+    entrypoint: ["dotnet", "AuthService.dll"]
+
+  product-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=ProductDb;Username=admin;Password=password
+    depends_on:
+      - postgres
+    entrypoint: ["dotnet", "ProductService.dll"]
+
+  cart-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - Redis__ConnectionString=redis:6379
+    depends_on:
+      - redis
+    entrypoint: ["dotnet", "CartService.dll"]
+
+  order-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=OrderDb;Username=admin;Password=password
+      - GrpcSettings__AuthServiceUrl=http://auth-service:80
+      - GrpcSettings__ProductServiceUrl=http://product-service:80
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      - postgres
+      - rabbitmq
+      - auth-service
+      - product-service
+    entrypoint: ["dotnet", "OrderService.dll"]
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      - rabbitmq
+    entrypoint: ["dotnet", "NotificationService.dll"]
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:80"
+    environment:
+      - ReverseProxy__Clusters__auth-cluster__Destinations__destination1__Address=http://auth-service:80
+      - ReverseProxy__Clusters__product-cluster__Destinations__destination1__Address=http://product-service:80
+      - ReverseProxy__Clusters__cart-cluster__Destinations__destination1__Address=http://cart-service:80
+      - ReverseProxy__Clusters__order-cluster__Destinations__destination1__Address=http://order-service:80
+    depends_on:
+      - auth-service
+      - product-service
+      - cart-service
+      - order-service
+    entrypoint: ["dotnet", "Gateway.dll"]
+
+volumes:
+  postgres_data:

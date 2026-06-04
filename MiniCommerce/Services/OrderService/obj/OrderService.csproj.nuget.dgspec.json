@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/Services/OrderService/OrderService.csproj": {}
+  },
+  "projects": {
+    "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Contracts/Contracts.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Contracts/Contracts.csproj",
+        "projectName": "Contracts",
+        "projectPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Contracts/Contracts.csproj",
+        "packagesPath": "/Users/tuanhuytran/.nuget/packages/",
+        "outputPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Contracts/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/tuanhuytran/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Google.Protobuf": {
+              "target": "Package",
+              "version": "[3.35.0, )"
+            },
+            "Grpc.Net.Client": {
+              "target": "Package",
+              "version": "[2.80.0, )"
+            },
+            "Grpc.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.81.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.313/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Shared/Shared.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Shared/Shared.csproj",
+        "projectName": "Shared",
+        "projectPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Shared/Shared.csproj",
+        "packagesPath": "/Users/tuanhuytran/.nuget/packages/",
+        "outputPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Shared/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/tuanhuytran/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[14.1.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.313/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/Services/OrderService/OrderService.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/Services/OrderService/OrderService.csproj",
+        "projectName": "OrderService",
+        "projectPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/Services/OrderService/OrderService.csproj",
+        "packagesPath": "/Users/tuanhuytran/.nuget/packages/",
+        "outputPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/Services/OrderService/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/tuanhuytran/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Contracts/Contracts.csproj": {
+                "projectPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Contracts/Contracts.csproj"
+              },
+              "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Shared/Shared.csproj": {
+                "projectPath": "/Users/tuanhuytran/Documents/trae_projects/New/MiniCommerce/BuildingBlocks/Shared/Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Grpc.AspNetCore": {
+              "target": "Package",
+              "version": "[2.80.0, )"
+            },
+            "Grpc.Net.Client": {
+              "target": "Package",
+              "version": "[2.80.0, )"
+            },
+            "MassTransit.RabbitMQ": {
+              "target": "Package",
+              "version": "[8.3.0, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[14.1.0, )"
+            },
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[9.0.15, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.313/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

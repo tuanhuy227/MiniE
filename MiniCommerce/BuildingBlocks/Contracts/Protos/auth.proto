@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option csharp_namespace = "MiniCommerce.Contracts.Protos";
+
+package auth;
+
+service AuthService {
+  rpc CheckUser (CheckUserRequest) returns (CheckUserResponse);
+}
+
+message CheckUserRequest {
+  string user_id = 1;
+}
+
+message CheckUserResponse {
+  bool exists = 1;
+  string email = 2;
+}

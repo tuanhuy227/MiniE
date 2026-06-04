@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option csharp_namespace = "MiniCommerce.Contracts.Protos";
+
+package product;
+
+service ProductService {
+  rpc CheckStock (CheckStockRequest) returns (CheckStockResponse);
+}
+
+message CheckStockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message CheckStockResponse {
+  bool available = 1;
+  double price = 2;
+}
